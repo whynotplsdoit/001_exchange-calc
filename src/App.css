@@ -18,6 +18,21 @@ h1 {
   color: var(--notice-text);
 }
 
+.notice.info {
+  background: var(--info-bg);
+  color: var(--text-sub);
+}
+
+.footer {
+  margin-top: 32px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer a {
+  color: var(--text-sub);
+}
+
 .error {
   margin: 0;
   font-size: 14px;
