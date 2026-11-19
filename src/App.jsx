@@ -20,6 +20,7 @@ const CURRENCIES = [
 function App() {
   const [amount, setAmount] = useState('')
   const [base, setBase] = useState('USD')
+  const [target, setTarget] = useState('KRW')
 
   // 환율 상태: loading(받는 중) → live(받아옴) 또는 fallback(실패, 임시 환율 사용)
   const [rates, setRates] = useState(FALLBACK_RATES)
@@ -41,7 +42,26 @@ function App() {
   const parsed = Number(amount)
   const isNegative = parsed < 0
   const value = Number.isFinite(parsed) && !isNegative ? parsed : 0
-  const targets = CURRENCIES.filter((c) => c.code !== base)
+
+  // 같은 통화를 고르면 두 통화를 서로 바꿔서 항상 다른 통화가 되게 합니다.
+  const changeBase = (code) => {
+    if (code === target) setTarget(base)
+    setBase(code)
+  }
+  const changeTarget = (code) => {
+    if (code === base) setBase(target)
+    setTarget(code)
+  }
+  const swap = () => {
+    setBase(target)
+    setTarget(base)
+  }
+
+  const currencyOptions = CURRENCIES.map((c) => (
+    <option key={c.code} value={c.code}>
+      {c.code} · {c.name}
+    </option>
+  ))
 
   return (
     <main className="calc">
@@ -81,30 +101,31 @@ function App() {
         {isNegative && <p className="error">0 이상의 금액을 입력해 주세요.</p>}
 
         <label htmlFor="base">기준 통화</label>
-        <select id="base" value={base} onChange={(e) => setBase(e.target.value)}>
-          {CURRENCIES.map((c) => (
-            <option key={c.code} value={c.code}>
-              {c.code} · {c.name}
-            </option>
-          ))}
+        <select id="base" value={base} onChange={(e) => changeBase(e.target.value)}>
+          {currencyOptions}
+        </select>
+
+        <button type="button" className="swap" onClick={swap} aria-label="두 통화 맞바꾸기">
+          ⇅ 맞바꾸기
+        </button>
+
+        <label htmlFor="target">바꿀 통화</label>
+        <select id="target" value={target} onChange={(e) => changeTarget(e.target.value)}>
+          {currencyOptions}
         </select>
       </section>
 
-      <ul className="results">
-        {targets.map((c) => (
-          <li key={c.code}>
-            <div className="result-main">
-              <span className="result-code">{c.code}</span>
-              <span className="result-value">
-                {formatAmount(convert(rates, value, base, c.code), c.code)}
-              </span>
-            </div>
-            <div className="result-rate">
-              1 {base} = {formatRate(convert(rates, 1, base, c.code))} {c.code}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <section className="result" aria-live="polite">
+        <div className="result-from">
+          {formatAmount(value, base)} {base} =
+        </div>
+        <div className="result-value">
+          {formatAmount(convert(rates, value, base, target), target)} {target}
+        </div>
+        <div className="result-rate">
+          1 {base} = {formatRate(convert(rates, 1, base, target))} {target}
+        </div>
+      </section>
 
       <footer className="footer">
         <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">
