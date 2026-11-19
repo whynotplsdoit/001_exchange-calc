@@ -54,7 +54,8 @@ function App() {
       )}
       {status === 'live' && (
         <p className="notice info" role="status">
-          환율 기준: {formatTime(updatedAt)} (하루 1회 갱신)
+          환율 기준: {formatTime(updatedAt)} · 시장 기준 환율이며, 은행·카드 적용
+          환율과 다를 수 있습니다.
         </p>
       )}
       {status === 'fallback' && (

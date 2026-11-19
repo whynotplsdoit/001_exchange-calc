@@ -23,7 +23,7 @@
 | 금액 입력 | 숫자를 입력하면 바로 계산 (버튼 없이) |
 | 기준 통화 선택 | KRW, USD, JPY, EUR 중 선택 |
 | 결과 표시 | 원화와 외화 결과를 함께 표시 (예: 100 USD 입력 → KRW, JPY, EUR 금액을 한 번에) |
-| 최신 환율 받아오기 | 앱을 열 때 [open.er-api.com](https://open.er-api.com/v6/latest/USD)에서 받아옴, "환율 기준: 날짜 시각" 표시 |
+| 최신 환율 받아오기 | 앱을 열 때 [open.er-api.com](https://open.er-api.com/v6/latest/USD)에서 받아옴, "환율 기준: 날짜 시각 · 은행·카드 적용 환율과 다를 수 있음" 표시 |
 | 임시 환율 | 받아오기 실패 시 코드 안 고정값 사용 + "참고용 임시 환율" 안내 |
 | 출처 표시 | 화면 하단에 "Rates By Exchange Rate API" (API 이용 조건) |
 
@@ -97,6 +97,7 @@ flowchart TD
 - [ ] 결과 소수점 자리: KRW·JPY는 정수, USD·EUR는 소수 2자리?
 - [ ] 처음 열었을 때 기본 기준 통화와 금액
 - [x] 환율 API 선택: open.er-api.com
+- [ ] (다음 버전 후보) 한국 매매기준율을 무료로 받을 수 있는 공식 API가 있는지 조사
 
 ## 배포 기록
 
