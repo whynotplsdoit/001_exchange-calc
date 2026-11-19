@@ -1,3 +1,5 @@
+import { getDecimals } from './currencies.js'
+
 // 환율 API: 무료, API 키 불필요, 하루 1회 갱신. 화면에 출처 표시 필요.
 const API_URL = 'https://open.er-api.com/v6/latest/USD'
 
@@ -10,15 +12,7 @@ export const FALLBACK_RATES = {
   EUR: 0.92,
 }
 
-// 통화별 소수점 자리수
-export const DECIMALS = {
-  KRW: 0,
-  JPY: 0,
-  USD: 2,
-  EUR: 2,
-}
-
-// 최신 환율을 받아옵니다. 성공하면 { rates, updatedAt }, 실패하면 오류를 던집니다.
+// 최신 환율(약 160개 통화)을 받아옵니다. 성공하면 { rates, updatedAt }, 실패하면 오류를 던집니다.
 export async function fetchRates() {
   const res = await fetch(API_URL)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -26,10 +20,11 @@ export async function fetchRates() {
   if (data.result !== 'success') throw new Error('API 응답 오류')
 
   const rates = {}
+  for (const [code, rate] of Object.entries(data.rates ?? {})) {
+    if (typeof rate === 'number' && rate > 0) rates[code] = rate
+  }
   for (const code of Object.keys(FALLBACK_RATES)) {
-    const rate = data.rates?.[code]
-    if (typeof rate !== 'number') throw new Error(`${code} 환율 없음`)
-    rates[code] = rate
+    if (!rates[code]) throw new Error(`${code} 환율 없음`)
   }
   return { rates, updatedAt: new Date(data.time_last_update_unix * 1000) }
 }
@@ -42,9 +37,10 @@ export function convert(rates, amount, from, to) {
 
 // 숫자를 통화에 맞는 소수점과 쉼표로 표시합니다. 예: 1400 → "1,400"
 export function formatAmount(value, currency) {
+  const digits = getDecimals(currency)
   return value.toLocaleString('ko-KR', {
-    minimumFractionDigits: DECIMALS[currency],
-    maximumFractionDigits: DECIMALS[currency],
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   })
 }
 

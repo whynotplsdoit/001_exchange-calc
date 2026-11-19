@@ -7,15 +7,14 @@ import {
   formatRate,
   formatTime,
 } from './rates.js'
+import {
+  COMMON_CODES,
+  loadAddedCodes,
+  saveAddedCodes,
+  sortByName,
+} from './currencies.js'
+import CurrencyPicker from './CurrencyPicker.jsx'
 import './App.css'
-
-// 계산기에서 쓰는 통화 4개
-const CURRENCIES = [
-  { code: 'KRW', name: '대한민국 원' },
-  { code: 'USD', name: '미국 달러' },
-  { code: 'JPY', name: '일본 엔' },
-  { code: 'EUR', name: '유로' },
-]
 
 function App() {
   const [amount, setAmount] = useState('')
@@ -27,6 +26,9 @@ function App() {
   const [rates, setRates] = useState(FALLBACK_RATES)
   const [status, setStatus] = useState('loading')
   const [updatedAt, setUpdatedAt] = useState(null)
+
+  // 사용자가 검색해서 추가한 통화 (이 브라우저에 저장)
+  const [addedCodes, setAddedCodes] = useState(loadAddedCodes)
 
   // 앱을 열 때 한 번 최신 환율을 받아옵니다.
   useEffect(() => {
@@ -58,11 +60,18 @@ function App() {
     setTarget(base)
   }
 
-  const currencyOptions = CURRENCIES.map((c) => (
-    <option key={c.code} value={c.code}>
-      {c.code} · {c.name}
-    </option>
-  ))
+  // 목록에 보일 통화: 기본 20여 개 + 추가한 통화 (환율이 있는 것만)
+  const myCodes = [...new Set([...COMMON_CODES, ...addedCodes])].filter((c) => rates[c])
+  // 검색해서 추가할 수 있는 통화: 온라인일 때 받아온 나머지 전부
+  const canAdd = status === 'live'
+  const extraCodes = canAdd ? sortByName(Object.keys(rates).filter((c) => !myCodes.includes(c))) : []
+
+  const addIfNew = (code, isNew) => {
+    if (!isNew) return
+    const next = [...addedCodes, code]
+    setAddedCodes(next)
+    saveAddedCodes(next)
+  }
 
   return (
     <main className="calc">
@@ -101,20 +110,35 @@ function App() {
         />
         {isNegative && <p className="error">0 이상의 금액을 입력해 주세요.</p>}
 
-        <label htmlFor="base">기준 통화</label>
-        <select id="base" value={base} onChange={(e) => changeBase(e.target.value)}>
-          {currencyOptions}
-        </select>
-
-        <button type="button" className="swap" onClick={swap} aria-label="두 통화 맞바꾸기">
-          ⇅ 맞바꾸기
-        </button>
-
-        <label htmlFor="target">바꿀 통화</label>
-        <select id="target" value={target} onChange={(e) => changeTarget(e.target.value)}>
-          {currencyOptions}
-        </select>
       </section>
+
+      <CurrencyPicker
+        label="기준 통화"
+        value={base}
+        myCodes={myCodes}
+        extraCodes={extraCodes}
+        canAdd={canAdd}
+        onSelect={(code, isNew) => {
+          addIfNew(code, isNew)
+          changeBase(code)
+        }}
+      />
+
+      <button type="button" className="swap" onClick={swap} aria-label="두 통화 맞바꾸기">
+        ⇅ 맞바꾸기
+      </button>
+
+      <CurrencyPicker
+        label="바꿀 통화"
+        value={target}
+        myCodes={myCodes}
+        extraCodes={extraCodes}
+        canAdd={canAdd}
+        onSelect={(code, isNew) => {
+          addIfNew(code, isNew)
+          changeTarget(code)
+        }}
+      />
 
       <section className="result" aria-live="polite">
         <div className="result-from">

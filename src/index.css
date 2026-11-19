@@ -6,6 +6,7 @@
   --notice-bg: #fff4d6;
   --notice-text: #6b4e00;
   --info-bg: #f2f4f7;
+  --accent: #2563eb;
   --error: #c62828;
 
   font-family: system-ui, 'Segoe UI', 'Malgun Gothic', sans-serif;
@@ -23,6 +24,7 @@
     --notice-bg: #3a3218;
     --notice-text: #f5d98a;
     --info-bg: #24252b;
+    --accent: #7aa7ff;
     --error: #ff6b6b;
   }
 }
