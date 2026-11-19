@@ -19,8 +19,9 @@ const CURRENCIES = [
 
 function App() {
   const [amount, setAmount] = useState('')
-  const [base, setBase] = useState('USD')
-  const [target, setTarget] = useState('KRW')
+  // 한국 사용자 기준: 원화를 외화로 바꾸는 것이 기본
+  const [base, setBase] = useState('KRW')
+  const [target, setTarget] = useState('USD')
 
   // 환율 상태: loading(받는 중) → live(받아옴) 또는 fallback(실패, 임시 환율 사용)
   const [rates, setRates] = useState(FALLBACK_RATES)
