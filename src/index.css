@@ -364,3 +364,293 @@ a {
 .foot a {
   display: block;
 }
+
+/* ── 첫 화면 모드 고르기 ── */
+.mode-pick {
+  display: grid;
+  gap: 12px;
+}
+.mode-card {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+}
+.mode-card strong {
+  font-size: 20px;
+}
+.mode-card span:last-child {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mode-card.serious-card {
+  border-color: var(--on-line);
+  background: var(--on);
+}
+.mode-emoji {
+  font-size: 32px;
+}
+
+/* ── 진지 모드 입력 ── */
+.progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.progress button {
+  flex: 1;
+  border: 0;
+  border-top: 4px solid var(--line);
+  background: transparent;
+  padding: 6px 0 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.progress button.done {
+  border-top-color: var(--navy);
+  cursor: pointer;
+}
+.progress button.on {
+  border-top-color: var(--on-line);
+  color: var(--text);
+  font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+  .progress button.done {
+    border-top-color: var(--yellow);
+  }
+}
+.choice {
+  margin-bottom: 8px;
+}
+.choice p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+.toggle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 4px;
+  cursor: pointer;
+}
+.toggle input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--navy);
+}
+.toggle span {
+  display: grid;
+  gap: 2px;
+}
+.toggle small {
+  color: var(--sub);
+  font-size: 13px;
+}
+.region-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.region-list .complex {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.region-list .complex span {
+  white-space: normal;
+}
+.warn {
+  background: #fff1f0;
+  color: #a8071a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+@media (prefers-color-scheme: dark) {
+  .warn {
+    background: #3a1a1a;
+    color: #ffb3b3;
+  }
+}
+
+/* ── 진지 모드 결과 ── */
+.answers {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 10px;
+}
+.answers > li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.answers > li.main {
+  background: var(--on);
+  border-color: var(--on-line);
+}
+.answers .q,
+.slider-box .q {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.answers .a {
+  margin: 4px 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.answers .d {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pair > div {
+  display: grid;
+  gap: 2px;
+}
+.pair span {
+  font-size: 13px;
+}
+.pair b {
+  font-size: 22px;
+}
+.pair small {
+  font-size: 12px;
+  color: var(--sub);
+}
+.slider-box {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.slider-box input[type='range'] {
+  width: 100%;
+  margin: 14px 0 8px;
+  accent-color: var(--navy);
+}
+@media (prefers-color-scheme: dark) {
+  .slider-box input[type='range'],
+  .toggle input {
+    accent-color: var(--yellow);
+  }
+}
+.slider-out {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.slider-out span {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+}
+.slider-out b {
+  font-size: 17px;
+}
+.feel {
+  text-align: center;
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rate-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rate-box label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.rate-box select {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.rate-box .hint {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.products {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 8px;
+}
+.products > li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.products > li.off {
+  opacity: 0.6;
+}
+.p-head {
+  display: flex;
+  justify-content: space-between;
+}
+.parts {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+.parts li.on {
+  color: var(--text);
+  font-weight: 700;
+}
+.parts li.rate {
+  justify-content: flex-start;
+}
+.serious-result .primary {
+  margin-top: 4px;
+}
+.rate-box > label {
+  min-width: 0;
+}
+.rate-box select,
+.rate-box .unit-input input {
+  width: 100%;
+  min-width: 0;
+}
+.pair > div,
+.slider-out > div {
+  min-width: 0;
+}
