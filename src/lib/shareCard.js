@@ -2,10 +2,12 @@ import { formatEok, formatWon } from './calc.js'
 
 const W = 1080
 const H = 1350
-const FONT = `'Pretendard', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`
+const FONT = `'Pretendard Variable', 'Pretendard', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`
 
 /** 결과를 공유용 PNG 한 장으로 그린다 */
 export async function makeShareImage({ target, verdict, loanLabel, cashLabel, risingLabel, seed, monthly }) {
+  // 웹폰트가 아직 안 받아졌으면 캔버스에 기본 글꼴로 그려지므로 먼저 받아둔다
+  await Promise.all(['400', '500', '700', '800', '900'].map((w) => document.fonts?.load(`${w} 40px 'Pretendard Variable'`, '가'))).catch(() => {})
   const c = document.createElement('canvas')
   c.width = W
   c.height = H

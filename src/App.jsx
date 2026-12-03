@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import FunMode from './FunMode.jsx'
 import SeriousMode from './SeriousMode.jsx'
-import { PRICES_CHECKED_AT } from './data/complexes.js'
-import { RULES, SOURCES } from './data/rules.js'
+import { SOURCES } from './data/rules.js'
 
 const MODES = ['home', 'fun', 'serious']
 
@@ -27,7 +26,7 @@ export default function App() {
   }
 
   const title = mode === 'serious' ? '나는 얼마짜리 집을 살 수 있을까?' : '저 집 사려면 몇 년?'
-  const kicker = mode === 'serious' ? '진지 모드' : mode === 'fun' ? '현타 모드' : '내 집 계산기'
+  const kicker = mode === 'serious' ? '진지 모드' : mode === 'fun' ? '현타 모드' : '영끌판독기'
   const sub =
     mode === 'serious' ? '은행 한도 말고, 내가 감당할 수 있는 만큼' : mode === 'fun' ? '실거래가로 계산하는, 내 월급의 현실' : '첫 집, 감부터 잡아봐요'
 
@@ -41,15 +40,23 @@ export default function App() {
 
       {mode === 'home' && (
         <section className="mode-pick">
-          <button className="mode-card serious-card" onClick={() => go('serious')}>
-            <span className="mode-emoji">🧮</span>
-            <strong>진지 모드</strong>
-            <span>대출은 얼마나 나오고, 얼마까지 빌려야 괜찮고, 그럼 얼마짜리 집을 살 수 있는지</span>
-          </button>
           <button className="mode-card" onClick={() => go('fun')}>
             <span className="mode-emoji">🫠</span>
             <strong>현타 모드</strong>
-            <span>시그니엘, 한남더힐… 저 집 사려면 나는 몇 년 걸릴까?</span>
+            <span>
+              시그니엘, 한남더힐…
+              <br />
+              저 집 사려면 나는 몇 년 걸릴까?
+            </span>
+          </button>
+          <button className="mode-card serious-card" onClick={() => go('serious')}>
+            <span className="mode-emoji">🧮</span>
+            <strong>진지 모드</strong>
+            <span>
+              진짜 내가 감당할 수 있는 대출금은 얼마일까?
+              <br />
+              그럼 나는 얼마짜리 집을 살 수 있을까?
+            </span>
           </button>
         </section>
       )}
@@ -58,8 +65,9 @@ export default function App() {
 
       <footer className="foot">
         <p>
-          참고용 계산이에요. 실제 대출 한도와 금리는 은행 심사로 정해져요. 대출 규정은 {RULES.checkedAt} 기준 공식 자료, 아파트 시세는 실거래가(조사일{' '}
-          {PRICES_CHECKED_AT})로 계산했고, 세금·중개보수·세후 월급은 대략이에요.
+          참고용으로만 봐주세요. 실제 한도와 금리는 은행 심사 후 확정됩니다.
+          <br />
+          *2026년 12월 대출 규제·실거래가 기준 (세금·중개보수 등 추정치 반영)
         </p>
         <p>
           {SOURCES.map((s) => (
