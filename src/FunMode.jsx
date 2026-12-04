@@ -193,10 +193,11 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
   const base = { price: target.price, seed, monthlySaving: monthly, exclusiveM2: target.exclusive, kind: target.kind, regulated: target.regulated }
   const cash = yearsToBuy({ ...base, useLoan: false })
   const loan = yearsToBuy({ ...base, useLoan: true })
-  const rising = yearsToBuy({ ...base, useLoan: true, growth: GROWTH })
-  const coffee = yearsToBuy({ ...base, monthlySaving: monthly + COFFEE_MONTHLY, useLoan: true })
-  const v = verdict(loan)
-  const life = lifetimes(loan)
+  // 기준은 대출 없이 현금으로만 모을 때. 집값 상승·커피도 같은 기준으로 비교
+  const rising = yearsToBuy({ ...base, useLoan: false, growth: GROWTH })
+  const coffee = yearsToBuy({ ...base, monthlySaving: monthly + COFFEE_MONTHLY, useLoan: false })
+  const v = verdict(cash)
+  const life = lifetimes(cash)
   const costs = extraCosts(target.price, target.exclusive, target.kind)
   const loanAmount = maxLoan(target.price, target.regulated)
   const [sharing, setSharing] = useState('')
@@ -207,7 +208,7 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
       const blob = await makeShareImage({ target, verdict: v, loanLabel: label(loan), cashLabel: label(cash), risingLabel: label(rising), seed, monthly })
       const file = new File([blob], '저집사려면몇년.png', { type: 'image/png' })
       if (mode === 'share' && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: '저 집 사려면 몇 년?', text: `${target.name}, 나는 ${label(loan)} 걸린대요 🫠`, url: location.href })
+        await navigator.share({ files: [file], title: '저 집 사려면 몇 년?', text: `${target.name}, 현금으로 모으면 나는 ${label(cash)} 걸린대요 🫠`, url: location.href })
       } else {
         const a = document.createElement('a')
         a.href = URL.createObjectURL(blob)
@@ -228,18 +229,17 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
       </p>
       <div className="big-verdict">
         <div className="emoji">{v.emoji}</div>
-        <p className="small">대출 최대로 끼고 모으면</p>
-        <p className="years">{v.title}</p>
+        <p className={`years${v.title.length > 8 ? ' long' : ''}`}>{v.title}</p>
         <p className="line">{v.line}</p>
         {life && <p className="line">{life}</p>}
       </div>
 
       <ul className="scenarios">
-        <li>
+        <li className="main">
           <span>💵 대출 없이 현금으로만</span>
           <b>{label(cash)}</b>
         </li>
-        <li className="main">
+        <li>
           <span>🏦 대출 최대로 끼면</span>
           <b>{label(loan)}</b>
         </li>
@@ -274,15 +274,19 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
               <td>+ {formatWon(costs.etc)}</td>
             </tr>
             <tr>
-              <th>은행 대출 최대</th>
-              <td>− {formatWon(loanAmount)}</td>
-            </tr>
-            <tr>
               <th>지금 모아둔 돈</th>
               <td>− {formatWon(seed)}</td>
             </tr>
             <tr className="sum">
-              <th>더 모아야 할 돈</th>
+              <th>현금으로 더 모아야 할 돈</th>
+              <td>{formatWon(Math.max(0, target.price + costs.total - seed))}</td>
+            </tr>
+            <tr>
+              <th>은행 대출 최대로 끼면</th>
+              <td>− {formatWon(loanAmount)}</td>
+            </tr>
+            <tr className="sum">
+              <th>대출 끼고 더 모아야 할 돈</th>
               <td>{formatWon(Math.max(0, target.price + costs.total - loanAmount - seed))}</td>
             </tr>
           </tbody>
@@ -331,7 +335,11 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
       </div>
 
       <div className="serious">
-        <p>현타 왔다면… 그럼 나는 지금 얼마짜리 집을 살 수 있을까?</p>
+        <p>
+          현타 왔다면…
+          <br />
+          그럼 나는 지금 얼마짜리 집을 살 수 있을까?
+        </p>
         <button className="primary" onClick={onSerious}>
           진지 모드로 계산하기 →
         </button>

@@ -42,7 +42,7 @@ export function verdict(result) {
     return {
       emoji: '🫠',
       title: '평생 불가능',
-      line: '집값이 내 저축보다 빨리 달려요. 영원히 못 따라잡아요.',
+      line: '집값이 내 저축보다 빨리 달려요.\n영원히 못 따라잡아요.',
     }
   }
   const y = result.years + result.months / 12
@@ -55,7 +55,7 @@ export function verdict(result) {
   return {
     emoji: '🪦',
     title: `${label(result)}`,
-    line: `${formatYear(start)}(${eraOf(start)})부터 모았으면 지금 샀어요.`,
+    line: `${formatYear(start)}(${eraOf(start)})부터 모았으면\n지금 샀어요.`,
   }
 }
 

@@ -40,15 +40,6 @@ export default function App() {
 
       {mode === 'home' && (
         <section className="mode-pick">
-          <button className="mode-card" onClick={() => go('fun')}>
-            <span className="mode-emoji">🫠</span>
-            <strong>현타 모드</strong>
-            <span>
-              시그니엘, 한남더힐…
-              <br />
-              저 집 사려면 나는 몇 년 걸릴까?
-            </span>
-          </button>
           <button className="mode-card serious-card" onClick={() => go('serious')}>
             <span className="mode-emoji">🧮</span>
             <strong>진지 모드</strong>
@@ -56,6 +47,15 @@ export default function App() {
               진짜 내가 감당할 수 있는 대출금은 얼마일까?
               <br />
               그럼 나는 얼마짜리 집을 살 수 있을까?
+            </span>
+          </button>
+          <button className="mode-card" onClick={() => go('fun')}>
+            <span className="mode-emoji">🫠</span>
+            <strong>현타 모드</strong>
+            <span>
+              시그니엘, 한남더힐…
+              <br />
+              저 집 사려면 나는 몇 년 걸릴까?
             </span>
           </button>
         </section>

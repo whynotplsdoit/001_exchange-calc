@@ -33,10 +33,10 @@ export async function makeShareImage({ target, verdict, loanLabel, cashLabel, ri
 
   g.fillStyle = '#c9d2e6'
   g.font = `500 38px ${FONT}`
-  g.fillText('대출 최대로 끼고 모으면', W / 2, 600)
+  g.fillText('대출 없이 현금으로만 모으면', W / 2, 600)
   g.fillStyle = '#ffd34d'
   g.font = `900 120px ${FONT}`
-  fitText(g, loanLabel, W / 2, 735, W - 120)
+  fitText(g, cashLabel, W / 2, 735, W - 120)
 
   g.fillStyle = '#ffffff'
   g.font = `500 36px ${FONT}`
@@ -49,7 +49,7 @@ export async function makeShareImage({ target, verdict, loanLabel, cashLabel, ri
   g.textAlign = 'left'
   g.font = `500 34px ${FONT}`
   const rows = [
-    ['💵 현금으로만', cashLabel],
+    ['🏦 대출 최대로 끼면', loanLabel],
     ['📈 집값 매년 3% 오르면', risingLabel],
     ['👛 모아둔 돈 / 월 저축', `${formatWon(seed)} / ${formatWon(monthly)}`],
   ]
@@ -84,7 +84,11 @@ function fitText(g, text, x, y, maxWidth) {
 function wrap(g, text, x, y, maxWidth, lineHeight) {
   let line = ''
   for (const ch of text) {
-    if (g.measureText(line + ch).width > maxWidth && line) {
+    if (ch === '\n') {
+      g.fillText(line, x, y)
+      line = ''
+      y += lineHeight
+    } else if (g.measureText(line + ch).width > maxWidth && line) {
       g.fillText(line, x, y)
       line = ch
       y += lineHeight
