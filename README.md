@@ -41,6 +41,11 @@
 
 규정이나 시세가 바뀌면 이 두 파일만 고치고 `npm test` 로 확인한 뒤 배포합니다.
 
+## 이모지 이미지
+
+이모지는 폰·브라우저마다 다르게 그려지거나 깨져서 이미지로 넣었습니다. `public/emoji/*.png` (160px), 목록은 `src/Emoji.jsx`.
+출처: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 3D, MIT 라이선스. 새 이모지를 쓰려면 이미지를 받아 넣고 `EMOJI_FILES` 에 추가.
+
 ## 실행
 
 ```bash

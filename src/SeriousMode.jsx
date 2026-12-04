@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { RULES } from './data/rules.js'
 import { analyze, homeForLoan, allProducts, seriousCosts, pmt } from './lib/serious.js'
 import { formatWon, formatEok } from './lib/calc.js'
+import Emoji from './Emoji.jsx'
 
 const MAN = 1e4
 const KEY = 'serious-inputs'
@@ -271,14 +272,14 @@ function Result({ v, onEdit, onFun }) {
           <p className="q">② 내가 감당할 수 있는 대출</p>
           <div className="pair">
             <div>
-              <span>😌 편하게</span>
+              <span><Emoji e="😌" /> 편하게</span>
               <b>{formatEok(comfortable.loan)}</b>
               <small>
                 월 {formatWon(comfortable.monthly)} {net > 0 && `(월급의 ${pct(comfortable.monthly / net)})`}
               </small>
             </div>
             <div>
-              <span>😬 빠듯하게</span>
+              <span><Emoji e="😬" /> 빠듯하게</span>
               <b>{formatEok(tight.loan)}</b>
               <small>
                 월 {formatWon(tight.monthly)} {net > 0 && `(월급의 ${pct(tight.monthly / net)})`}
@@ -322,7 +323,7 @@ function Result({ v, onEdit, onFun }) {
           </div>
         </div>
         <p className="feel">
-          {feel.emoji} {feel.text}
+          <Emoji e={feel.emoji} /> {feel.text}
           {net > 0 && sliderLoan > 0 && ` · 월급의 ${pct(sliderMonthly / net)}`}
         </p>
         {sliderLoan > home.maxHere && <p className="warn">이 집값에서는 대출이 {formatEok(home.maxHere)}까지만 나와요.</p>}
@@ -420,7 +421,7 @@ function Result({ v, onEdit, onFun }) {
           ← 입력 바꾸기
         </button>
         <button className="ghost" onClick={toFun}>
-          🫠 꿈의 집은 몇 년?
+          <Emoji e="🫠" /> 꿈의 집은 몇 년?
         </button>
       </div>
     </section>

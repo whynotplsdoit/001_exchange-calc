@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import FunMode from './FunMode.jsx'
 import SeriousMode from './SeriousMode.jsx'
 import { SOURCES } from './data/rules.js'
+import Emoji from './Emoji.jsx'
 
 const MODES = ['home', 'fun', 'serious']
 
@@ -41,7 +42,7 @@ export default function App() {
       {mode === 'home' && (
         <section className="mode-pick">
           <button className="mode-card serious-card" onClick={() => go('serious')}>
-            <span className="mode-emoji">🧮</span>
+            <span className="mode-emoji"><Emoji e="🧮" /></span>
             <strong>진지 모드</strong>
             <span>
               진짜 내가 감당할 수 있는 대출금은 얼마일까?
@@ -50,7 +51,7 @@ export default function App() {
             </span>
           </button>
           <button className="mode-card" onClick={() => go('fun')}>
-            <span className="mode-emoji">🫠</span>
+            <span className="mode-emoji"><Emoji e="🫠" /></span>
             <strong>현타 모드</strong>
             <span>
               시그니엘, 한남더힐…

@@ -1,4 +1,5 @@
 import { formatEok, formatWon } from './calc.js'
+import { emojiSrc } from '../Emoji.jsx'
 
 const W = 1080
 const H = 1350
@@ -8,6 +9,8 @@ const FONT = `'Pretendard Variable', 'Pretendard', system-ui, 'Apple SD Gothic N
 export async function makeShareImage({ target, verdict, loanLabel, cashLabel, risingLabel, seed, monthly }) {
   // 웹폰트가 아직 안 받아졌으면 캔버스에 기본 글꼴로 그려지므로 먼저 받아둔다
   await Promise.all(['400', '500', '700', '800', '900'].map((w) => document.fonts?.load(`${w} 40px 'Pretendard Variable'`, '가'))).catch(() => {})
+  // 이모지도 폰마다 다르게 그려지지 않게 화면과 같은 이미지로 그린다
+  const [face, ...rowIcons] = await Promise.all([verdict.emoji, '🏦', '📈', '👛'].map(loadEmoji))
   const c = document.createElement('canvas')
   c.width = W
   c.height = H
@@ -28,8 +31,7 @@ export async function makeShareImage({ target, verdict, loanLabel, cashLabel, ri
   g.fillStyle = '#c9d2e6'
   g.fillText(`${target.typeLabel} · ${formatEok(target.price)}`, W / 2, 295)
 
-  g.font = `160px ${FONT}`
-  g.fillText(verdict.emoji, W / 2, 500)
+  if (face) g.drawImage(face, W / 2 - 80, 350, 160, 160)
 
   g.fillStyle = '#c9d2e6'
   g.font = `500 38px ${FONT}`
@@ -49,14 +51,15 @@ export async function makeShareImage({ target, verdict, loanLabel, cashLabel, ri
   g.textAlign = 'left'
   g.font = `500 34px ${FONT}`
   const rows = [
-    ['🏦 대출 최대로 끼면', loanLabel],
-    ['📈 집값 매년 3% 오르면', risingLabel],
-    ['👛 모아둔 돈 / 월 저축', `${formatWon(seed)} / ${formatWon(monthly)}`],
+    ['대출 최대로 끼면', loanLabel],
+    ['집값 매년 3% 오르면', risingLabel],
+    ['모아둔 돈 / 월 저축', `${formatWon(seed)} / ${formatWon(monthly)}`],
   ]
   rows.forEach(([k, v], i) => {
     const y = 1025 + i * 68
+    if (rowIcons[i]) g.drawImage(rowIcons[i], 120, y - 34, 42, 42)
     g.fillStyle = '#c9d2e6'
-    g.fillText(k, 120, y)
+    g.fillText(k, 176, y)
     g.textAlign = 'right'
     g.fillStyle = '#ffffff'
     g.fillText(v, W - 120, y)
@@ -79,6 +82,17 @@ function fitText(g, text, x, y, maxWidth) {
     g.font = g.font.replace(/\d+px/, `${size}px`)
   }
   g.fillText(text, x, y)
+}
+
+function loadEmoji(e) {
+  const src = emojiSrc(e)
+  if (!src) return null
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = src
+  })
 }
 
 function wrap(g, text, x, y, maxWidth, lineHeight) {

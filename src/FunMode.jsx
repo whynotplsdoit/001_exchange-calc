@@ -3,6 +3,7 @@ import { COMPLEXES } from './data/complexes.js'
 import { yearsToBuy, maxLoan, extraCosts, formatWon, formatEok } from './lib/calc.js'
 import { verdict, label, lifetimes } from './lib/funny.js'
 import { makeShareImage } from './lib/shareCard.js'
+import Emoji from './Emoji.jsx'
 
 const MAN = 1e4
 const GROWTH = 0.03
@@ -103,7 +104,7 @@ export default function FunMode({ onSerious }) {
             ))}
             <li>
               <button className={`complex ${complex === 'custom' ? 'on' : ''}`} onClick={() => setComplex('custom')}>
-                <strong>✍️ 직접 입력</strong>
+                <strong><Emoji e="✍️" /> 직접 입력</strong>
                 <span>목록에 없는 집</span>
               </button>
               {complex === 'custom' && (
@@ -141,7 +142,7 @@ export default function FunMode({ onSerious }) {
         <section className="card">
           <h2>내 지갑 사정은요?</h2>
           <p className="target-line">
-            🎯 {target.name} · {target.typeLabel} · <b>{formatEok(target.price)}</b>
+            <Emoji e="🎯" /> {target.name} · {target.typeLabel} · <b>{formatEok(target.price)}</b>
           </p>
           <label className="field">
             지금 모아둔 돈
@@ -175,7 +176,7 @@ export default function FunMode({ onSerious }) {
                 window.scrollTo(0, 0)
               }}
             >
-              결과 보기 😬
+              결과 보기 <Emoji e="😬" />
             </button>
           </div>
         </section>
@@ -225,10 +226,10 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
   return (
     <section className="card result">
       <p className="target-line">
-        🎯 {target.name} · {target.typeLabel}
+        <Emoji e="🎯" /> {target.name} · {target.typeLabel}
       </p>
       <div className="big-verdict">
-        <div className="emoji">{v.emoji}</div>
+        <div className="emoji"><Emoji e={v.emoji} /></div>
         <p className={`years${v.title.length > 8 ? ' long' : ''}`}>{v.title}</p>
         <p className="line">{v.line}</p>
         {life && <p className="line">{life}</p>}
@@ -236,19 +237,19 @@ function Result({ target, seed, monthly, onBack, onReset, onSerious }) {
 
       <ul className="scenarios">
         <li className="main">
-          <span>💵 대출 없이 현금으로만</span>
+          <span><Emoji e="💵" /> 대출 없이 현금으로만</span>
           <b>{label(cash)}</b>
         </li>
         <li>
-          <span>🏦 대출 최대로 끼면</span>
+          <span><Emoji e="🏦" /> 대출 최대로 끼면</span>
           <b>{label(loan)}</b>
         </li>
         <li>
-          <span>📈 그런데 집값이 매년 3% 오르면</span>
+          <span><Emoji e="📈" /> 그런데 집값이 매년 3% 오르면</span>
           <b>{label(rising)}</b>
         </li>
         <li>
-          <span>☕ 매일 커피 한 잔 끊으면 (월 +13.5만)</span>
+          <span><Emoji e="☕" /> 매일 커피 한 잔 끊으면 (월 +13.5만)</span>
           <b>{label(coffee)}</b>
         </li>
       </ul>
