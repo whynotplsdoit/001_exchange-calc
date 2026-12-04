@@ -63,7 +63,7 @@ Vercel 정적 사이트 (Framework: Vite, Build: `npm run build`, Output: `dist`
 
 | 날짜 | 버전 | 주소 |
 | --- | --- | --- |
-| 2026-12-04 | 52d1f94 | https://soul-loan.vercel.app (첫 배포: 진지 모드 + 현타 모드) |
+| 2026-12-04 | c03ca21 | https://soul-loan.vercel.app (첫 배포: 진지 모드 + 현타 모드) |
 
 ---
 
