@@ -54,9 +54,11 @@ npm run build   # 배포용 빌드 (dist/)
 
 Vercel 정적 사이트 (Framework: Vite, Build: `npm run build`, Output: `dist`).
 
+사이트: https://soul-loan.vercel.app (Vercel 프로젝트 `soul-loan`, GitHub main 푸시하면 자동 배포)
+
 | 날짜 | 버전 | 주소 |
 | --- | --- | --- |
-| | | |
+| 2026-12-04 | 52d1f94 | https://soul-loan.vercel.app (첫 배포: 진지 모드 + 현타 모드) |
 
 ---
 
